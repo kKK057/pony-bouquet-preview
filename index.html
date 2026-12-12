@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f8f6f1">
+<title>Пудровое утро · Пони</title>
+<meta name="description" content="Пример для «Пони». Подберите шары к букету и посмотрите, каким увидит заказ флорист.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#302a28;--wine:#662c3b;--muted:#655e58;--rule:#d8d1c9;--paper:#f8f6f1;--serif:'Iowan Old Style',Baskerville,Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);font:16px/1.5 'Helvetica Neue',Arial,sans-serif}
+body{margin:0}button,input{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible+span{outline:2px solid var(--wine);outline-offset:4px}button:disabled{cursor:default}
+.wrap{width:min(1240px,92%);margin:auto}header{min-height:84px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule)}
+.brand{display:flex;align-items:center;gap:22px}.word{font:italic 600 50px/.85 var(--serif);color:var(--wine);letter-spacing:-.08em;padding-right:.09em}.specialty{border-left:1px solid #b1a59e;padding-left:22px;font-size:13px;color:var(--muted)}
+.city{font-size:13px;letter-spacing:.025em}main{display:grid;grid-template-columns:1.04fr 1fr;gap:clamp(34px,6.3vw,100px);padding:36px 0 32px;align-items:center}
+figure{margin:0;min-width:0}.hero{display:block;width:100%;height:clamp(530px,70vh,760px);object-fit:cover;object-position:50% 49%;background:#c9b8a4}
+figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;font-size:12px;color:var(--muted)}
+.product{max-width:510px;min-width:0}.category{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--wine);margin:0 0 14px}
+h1,h2,p{margin:0}h1{font:normal clamp(48px,5.9vw,88px)/.93 var(--serif);letter-spacing:-.055em;margin-left:-.035em;color:#35282b}h1 em{font-weight:400}
+.description{font-size:16px;color:var(--muted);max-width:32ch;margin:18px 0 12px}.base{font-size:18px;font-weight:550;font-variant-numeric:tabular-nums}
+.config{border-top:1px solid var(--rule);margin-top:24px;padding-top:22px}.section-title{font:400 30px/1.1 var(--serif);letter-spacing:-.037em}
+.sub{color:var(--muted);font-size:13px;margin:6px 0 14px}fieldset{border:0;padding:0;margin:0}.swatches{display:flex;flex-wrap:wrap;gap:10px 22px}
+.choice{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:8px;position:relative;font-size:14px}.choice input{position:absolute;opacity:0;width:1px;height:1px}.chip{width:24px;height:24px;background:var(--shade);border:1px solid #0002;border-radius:50%;display:block}
+.choice input:checked+.chip{outline:1.25px solid var(--wine);outline-offset:3px}.choice input:checked~.name{color:var(--wine);font-weight:600}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.amount{margin:11px 0 20px;font-size:14px}.stepper{display:flex;border:1px solid #c9c0b9;align-items:center}.stepper button{width:42px;height:40px;border:0;background:transparent;font-size:20px}.stepper button:hover:enabled{background:#eae5dd}.stepper button:disabled{color:#a59f99}.stepper output{min-width:22px;text-align:center;font-variant-numeric:tabular-nums}
+.total{border-top:1px solid var(--rule);padding-top:16px}.total strong{font:normal 34px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.04em}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--wine);color:#fff;border:0;border-radius:2px;font-weight:550;padding:14px 20px;width:100%;margin-top:16px;min-height:50px}.cta:hover{background:#4f2330}.arrow{font-size:22px;line-height:1;font-weight:400}
+.note,.foot{color:var(--muted);font-size:12px}.note{margin-top:10px}.foot{border-top:1px solid var(--rule);padding:16px 0 24px;display:flex;justify-content:space-between;gap:12px}
+dialog{background:var(--paper);color:var(--ink);border:0;padding:30px;width:min(440px,calc(100% - 28px));max-height:90dvh;box-shadow:0 20px 70px #31222a30}dialog::backdrop{background:#231b1c88}dialog h2{font:normal 35px/1.04 var(--serif);letter-spacing:-.035em;margin:8px 0 20px}dialog dl{margin:0}dialog dl>div{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-top:1px solid var(--rule);padding:12px 0}dialog dt{color:var(--muted);font-size:14px}dialog dd{margin:0;text-align:right;font-size:15px}.close{background:transparent;border:0;text-decoration:underline;text-underline-offset:3px;padding:8px 0;font-size:13px}.sr{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:1450px){main{gap:100px}}
+@media(max-width:760px){.wrap{width:min(100% - 36px,600px)}header{min-height:64px}.word{font-size:40px}.specialty{font-size:12px;padding-left:12px}.brand{gap:12px}.city{font-size:11px}main{display:flex;flex-direction:column;align-items:stretch;gap:24px;padding:18px 0 24px}.product{max-width:none}.hero{height:auto;max-height:62svh;aspect-ratio:1.06;object-position:50% 54%}figcaption{font-size:11px;padding-top:6px}h1{font-size:clamp(45px,9vw,63px)}.category{margin-bottom:8px}.description{margin:12px 0 8px;max-width:38ch}.config{margin-top:19px;padding-top:16px}.foot{flex-wrap:wrap}.swatches{gap:4px 16px}.note{font-size:12px}}
+@media(max-width:365px){.specialty{max-width:80px;line-height:1.2}.swatches{gap:4px 10px}.choice{gap:5px;font-size:13px}.chip{width:20px;height:20px}}
+</style></head>
+<body><div class="wrap"><header><div class="brand"><span class="word">пони</span><span class="specialty">Цветы, шары и декор</span></div><span class="city">Санкт-Петербург</span></header>
+<main><figure><img class="hero" src="bouquet.jpg" width="1122" height="1402" alt="Букет роз и ранункулюсов с бордовой лентой и парой пудровых шаров"><figcaption><span>Букет с двумя шарами</span><span>Оттенок «Пудра»</span></figcaption></figure>
+<section class="product"><p class="category">Авторский букет</p><h1>Пудровое <em>утро</em></h1><p class="description">Садовые розы и персиковые ранункулюсы в молочной бумаге с атласной лентой.</p><p class="base">3 490 ₽</p>
+<div class="config"><h2 class="section-title">Шары к букету</h2><p class="sub">С гелием, 180 ₽ за шар</p>
+<fieldset class="swatches"><legend class="sr">Выберите оттенок шаров</legend>
+<label class="choice"><input type="radio" name="colour" value="Пудра" checked><span class="chip" style="--shade:#dcb4ab"></span><span class="name">Пудра</span></label>
+<label class="choice"><input type="radio" name="colour" value="Шампань"><span class="chip" style="--shade:#ddc8a3"></span><span class="name">Шампань</span></label>
+<label class="choice"><input type="radio" name="colour" value="Вишня"><span class="chip" style="--shade:#853d51"></span><span class="name">Вишня</span></label></fieldset>
+<div class="row amount"><span>Количество шаров</span><div class="stepper"><button id="minus" aria-label="Убрать один шар">−</button><output id="quantity" aria-label="Количество шаров">2</output><button id="plus" aria-label="Добавить один шар">+</button></div></div>
+<div class="row total"><span>Итого</span><strong aria-live="polite" id="price">3 850 ₽</strong></div>
+<button class="cta" id="preview">Посмотреть заказ <span aria-hidden="true" class="arrow">→</span></button><p class="note">В примере заказ виден только вам.</p></div></section></main>
+<footer class="foot"><span>Демонстрационный макет для «Пони»</span><span>Композиция и цены для примера</span></footer></div>
+<dialog id="receipt" aria-labelledby="receipt-title"><div class="row"><span class="category" style="margin:0">Для флориста</span><button class="close" id="close" autofocus>Закрыть</button></div><h2 id="receipt-title">Состав заказа</h2><dl><div><dt>Букет</dt><dd>Пудровое утро · 1 шт.</dd></div><div><dt>Шары</dt><dd id="line-balloons"></dd></div><div><dt>Стоимость шаров</dt><dd id="line-addon"></dd></div><div><dt>Итого</dt><dd id="line-total"></dd></div></dl><button class="cta" id="change">Изменить подбор <span aria-hidden="true" class="arrow">↗</span></button></dialog>
+<script>
+const byId = id => document.getElementById(id);
+const money = value => new Intl.NumberFormat('ru-RU').format(value) + ' ₽';
+const basePrice = 3490, balloonPrice = 180, maxQuantity = 15;
+let count = 2;
+const dialog = byId('receipt');
+function updateCount(value) {
+  count = Math.max(0, Math.min(maxQuantity, value));
+  byId('quantity').value = String(count);
+  byId('price').textContent = money(basePrice + count * balloonPrice);
+  byId('minus').disabled = count === 0;
+  byId('plus').disabled = count === maxQuantity;
+}
+byId('minus').addEventListener('click', () => updateCount(count - 1));
+byId('plus').addEventListener('click', () => updateCount(count + 1));
+byId('preview').addEventListener('click', () => {
+  const colour = document.querySelector('input[name="colour"]:checked').value;
+  byId('line-balloons').textContent = count ? colour + ' · ' + count + ' шт.' : 'Без шаров';
+  byId('line-addon').textContent = money(count * balloonPrice);
+  byId('line-total').textContent = money(basePrice + count * balloonPrice);
+  dialog.showModal();
+});
+byId('close').addEventListener('click', () => dialog.close());
+byId('change').addEventListener('click', () => dialog.close());
+dialog.addEventListener('close', () => byId('preview').focus());
+</script></body></html>
